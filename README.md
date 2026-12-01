@@ -1,48 +1,67 @@
-# SummerBodyBot
+# Summer Body Bot
 
-SummerBodyBot is a Telegram bot designed to track and record competition scores among Aalto guilds and within teams. Participants can register, join or create teams, log weekly activities to earn points, and view various rankings and statistics. The bot is free to use and its functionality may be updated or modified at any time.
+A Telegram bot for Kesäkuntoon, the inter-guild exercise competition at Aalto University. Students register for their guild, join or create a team, log their weekly exercise and healthy habits for points, and follow the guild, team and personal rankings in the chat. Organisers get the standings as charts and as a PDF for announcements. More than 500 students used it in the 2025 competition.
 
-## Core Stack
+![A page of the standings PDF: guild logos, total and average points, participants and top members per guild](docs/screenshots/standings-pdf.png)
+
+*The standings PDF that `scripts/generateStatsPDF.js` makes for announcements, here with generated test data.*
+
+## Status
+
+`main` is the version that ran the 2025 competition. The [2025 competition release](https://github.com/EppuRuotsalainen/summer-body-bot/releases/tag/v2025) marks its state when the points were frozen. TypeScript work from December 2025 is on the `review/typescript-main` branch and isn't merged.
+
+More about the project: [case study](https://eppuruotsalainen.com/projects/summer-body-bot/).
+
+## Stack
 
 - **Node.js** – [nodejs.org](http://nodejs.org/)
 - **Telegraf** – [telegraf.js.org](https://telegraf.js.org/#/)
 - **MongoDB** – [mongodb.github.io/node-mongodb-native](https://mongodb.github.io/node-mongodb-native/)
 - **Docker** – [docs.docker.com](https://docs.docker.com/get-docker/)
 
-## Quick Start
+## Quick start
 
-Clone the repository:
+You need a bot token from [@BotFather](https://t.me/BotFather) and a MongoDB database.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/EppuRuotsalainen/summer-body-bot.git
+   cd summer-body-bot
+   ```
+
+2. Create `.env` from the example and fill it in:
+
+   ```bash
+   cp .env-example .env
+   ```
+
+   `TELEGRAM_TOKEN`, `MONGODB_URI`, `COMPETITION_START_DATE`, `COMPETITION_END_DATE` and `ADMINS` (Telegram user ids) are the ones to set. The comments in `.env-example` explain the rest.
+
+3. Run it with Docker. The image copies `.env` in, so build again after changing it:
+
+   ```bash
+   docker build -t summer-body-bot .
+   docker run -d --name summer-body-bot summer-body-bot
+   docker stop summer-body-bot   # to stop it
+   ```
+
+   Or without Docker (Node.js 18 or later):
+
+   ```bash
+   npm ci
+   npm start
+   ```
+
+### Scripts
 
 ```bash
-git clone https://github.com/EppuRuotsalainen/summer-body-bot.git
-cd summer-body-bot
+npm run populate         # fills the database in MONGODB_URI with test guilds, teams and users
+npm run generate-stats   # standings PDF
+npm run generate-charts  # SVG charts
 ```
 
-Build the Docker image:
-
-```bash
-sudo docker build -t summer-body-bot .
-```
-
-Start the server (or run locally):
-
-```bash
-sudo docker run -d --name summer-body-bot summer-body-bot
-```
-
-Stop the server:
-
-```bash
-sudo docker stop summer-body-bot
-```
-
-To populate test data or generate statistics PDFs or SVGs, run the provided scripts:
-
-```bash
-node populateTestData.js
-node generateStatsPDF.js
-node generateCharts.js
-```
+Run `populate` against a test database only. The other two write their files into the current folder.
 
 ## Project Structure
 
@@ -104,24 +123,12 @@ node generateCharts.js
 └── index.js                         # Application entry point to start the bot and schedule reminders
 ```
 
+## Credits
+
+- 2024 version: [arttukauppinen](https://github.com/arttukauppinen) and [Mikmokki](https://github.com/Mikmokki)
+- 2025 version: [EppuRuotsalainen](https://github.com/EppuRuotsalainen)
+- TypeScript work on `review/typescript-main`: [AJBogo9](https://github.com/AJBogo9) and [Tomip123](https://github.com/Tomip123)
+
 ## License
 
-Copyright (c) 2025
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+MIT, see [LICENSE](LICENSE).
