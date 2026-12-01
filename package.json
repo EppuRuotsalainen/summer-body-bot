@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "populate": "node populateTestData.js",
-    "generate-stats": "node generateStatsPDF.js",
-    "generate-charts": "node generateCharts.js"
+    "populate": "node scripts/populateTestData.js",
+    "generate-stats": "node scripts/generateStatsPDF.js",
+    "generate-charts": "node scripts/generateCharts.js"
   },
   "repository": {
     "type": "git",
