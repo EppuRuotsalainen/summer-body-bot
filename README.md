@@ -48,12 +48,8 @@ node generateCharts.js
 
 ```
 .
-├── .github
-│   └── workflows
-│       └── deploy.yml               # GitHub Actions workflow for automated deployment
 ├── bot.js                           # Telegram bot initialization and middleware configuration
 ├── database.js                      # MongoDB connection and disconnection logic
-├── deploy-script.sh                 # Shell script to deploy the bot via Docker
 ├── Dockerfile                       # Docker configuration file
 ├── package.json                     # Project metadata and dependency definitions
 ├── config                           # Configuration files and constants
